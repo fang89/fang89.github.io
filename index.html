@@ -69,6 +69,11 @@ button{cursor:default}
 .about{flex:1;overflow:auto;background:#fff;padding:18px 20px;font-size:13px}.about p{margin:10px 0}
 .about header{display:flex;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid #a9c0ea}.about h2{margin:0;font-size:17px;color:#1d3f8a}.about header p{margin:4px 0 0;color:#555}
 .about .files{padding:0;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.one .row{width:100%;margin-top:6px;border-color:#c5d5ee}.one .row b{font-weight:bold}.one .row small{font-size:12px}
+.tools label{display:flex;align-items:center;gap:5px}
+.ext h3{margin:18px 0 4px;font-size:15px;color:#1d3f8a}.ext li{margin:6px 0}.ext ul,.ext ol{padding-left:20px}
+.ext figure{margin:16px 0}.ext img{display:block;max-width:100%;max-height:420px;margin:auto;border:1px solid #c5d5ee;border-radius:6px}.ext figcaption{margin-top:5px;text-align:center;color:#555;font-size:12px}
+.ext code{background:#eef3fd;padding:1px 4px;border-radius:3px;user-select:all;overflow-wrap:anywhere}
 /* taskbar */
 #task{position:fixed;inset:auto 0 0;height:34px;z-index:900000;display:flex;align-items:stretch;background:linear-gradient(#4a8df0,#245edb 10%,#2660dd 85%,#1941a5);color:#fff}
 #start{border:0;padding:0 20px 0 12px;font:italic bold 18px "Trebuchet MS",Tahoma,sans-serif;color:#fff;text-shadow:1px 1px 2px #0009;border-radius:0 12px 12px 0;background:linear-gradient(#74c36a,#3c9a38 14%,#35912f 80%,#266d22);box-shadow:2px 0 5px #0006;display:flex;align-items:center;gap:7px}
@@ -153,6 +158,8 @@ button{cursor:default}
 
 <symbol id="i-about" viewBox="0 0 48 48"><path d="M6 44q0-16 18-16t18 16z" fill="url(#gBlue)" stroke="#133f9f"/><path d="M18 29l6 8 6-8-3-3h-6z" fill="#fff"/><circle cx="24" cy="17" r="11" fill="url(#bSkin)" stroke="#a5672f"/><path d="M12.500 17Q12 4 24 4t11.500 13q-3-6-8-7-8 5-15 7z" fill="#5a3517"/><circle cx="20" cy="18" r="1.400" fill="#2c1a0c"/><circle cx="28" cy="18" r="1.400" fill="#2c1a0c"/><path d="M20 22.500q4 3.500 8 0" fill="none" stroke="#8c3d22" stroke-width="1.400" stroke-linecap="round"/></symbol>
 
+<symbol id="i-welcome" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="url(#gGreen)" stroke="#1d5a1a"/><path d="M12 20h12v-8l14 12-14 12v-8H12z" fill="#fff" stroke="#1d5a1a" stroke-linejoin="round"/><path d="M9 18q4-10 15-10t15 10q-15-6-30 0z" fill="#fff5"/></symbol>
+
 <symbol id="i-notes" viewBox="0 0 48 48"><path d="M4 12q0-3 3-3h11l5 5h17q3 0 3 3v20q0 3-3 3H7q-3 0-3-3z" fill="#d99a1f" stroke="#9a6a0c"/><path d="M12 5h22v26H12z" fill="url(#gPaper)" stroke="#8ea3c4"/><path d="M16 10h14M16 14h14M16 18h9" stroke="#6f8fc4" stroke-width="1.500"/><path d="M3 23q0-2 2-2h38q2 0 2 2l-2 16q0 3-3 3H8q-3 0-3-3z" fill="url(#gGold)" stroke="#a8720d"/><path d="M5 23h38" stroke="#fffbe0" stroke-width="1.500"/></symbol>
 
 <symbol id="i-note" viewBox="0 0 48 48"><path d="M10 4h20l9 9v31H10z" fill="url(#gPaper)" stroke="#7f95b8"/><path d="M30 4v9h9z" fill="#a9bfe0" stroke="#7f95b8"/><path d="M15 18h19M15 23h19M15 28h19M15 33h12" stroke="#5f82bd" stroke-width="1.700"/></symbol>
@@ -211,7 +218,7 @@ button{cursor:default}
 <button id="boot" aria-label="Starting. Click to skip."><strong>Desktop<em>xp</em></strong><span class="load"><i></i></span></button>
 <script>
 'use strict'
-const APPS=[{"id": "busreach", "name": "Bus Reach", "cat": "Singapore", "desc": "Next buses and how far they take you", "url": "https://fang89.github.io/Singapore-bus-reach/", "repo": "https://github.com/fang89/Singapore-bus-reach"}, {"id": "mrt", "name": "MRT Facts", "cat": "Singapore", "desc": "The rail network drawn to scale", "url": "https://fang89.github.io/Singapore-MRT-facts/", "repo": "https://github.com/fang89/Singapore-MRT-facts"}, {"id": "food", "name": "Food Guide", "cat": "Singapore", "desc": "Food recommendations", "url": "https://fang89.github.io/Singapore-food-recommendation/", "repo": "https://github.com/fang89/Singapore-food-recommendation"}, {"id": "finance", "name": "SG Finance", "cat": "Singapore", "desc": "Personal finance in Singapore", "url": "https://fang89.github.io/Singapore-personal-finance/", "repo": "https://github.com/fang89/Singapore-personal-finance"}, {"id": "house", "name": "House Analysis", "cat": "Singapore", "desc": "HDB blocks scored out of 10", "url": "https://fang89.github.io/Singapore-house-analysis/", "repo": "https://github.com/fang89/Singapore-house-analysis"}, {"id": "atms", "name": "ATM Coverage", "cat": "Singapore", "desc": "HDB blocks within 500 m of an ATM", "url": "https://fang89.github.io/Singapore-ATMs/", "repo": "https://github.com/fang89/Singapore-ATMs"}, {"id": "sti", "name": "Singapore STI", "cat": "Singapore", "desc": "The Straits Times Index over time", "url": "https://fang89.github.io/Singapore-STI/", "repo": "https://github.com/fang89/Singapore-STI"}, {"id": "changi", "name": "Last Night at Changi", "cat": "Tools & Fun", "desc": "A puzzle mystery", "url": "https://fang89.github.io/Puzzle-last-night-at-changi/", "repo": "https://github.com/fang89/Puzzle-last-night-at-changi"}, {"id": "bitcoin", "name": "Bitcoin Cycle", "cat": "Tools & Fun", "desc": "Where Bitcoin is in its cycle", "url": "https://fang89.github.io/Bitcoin-Cycle/", "repo": "https://github.com/fang89/Bitcoin-Cycle"}, {"id": "ytimprove", "name": "YouTube Improvement", "cat": "Chrome Extensions", "desc": "Full-window player and video summaries (opens GitHub)", "url": "", "repo": "https://github.com/fang89/Chrome-extension-youtubeimprovement"}, {"id": "pricecompare", "name": "Price Compare", "cat": "Chrome Extensions", "desc": "Finds the cheapest store for an item (opens GitHub)", "url": "", "repo": "https://github.com/fang89/Chrome-extension-ecommerceprice"}, {"id": "shapeshifter", "name": "Shapeshifter", "cat": "Neopets Solvers", "desc": "Solves ShapeShifter boards", "url": "https://fang89.github.io/Neopets-shapeshifter-solver/", "repo": "https://github.com/fang89/Neopets-shapeshifter-solver"}, {"id": "neggsweeper", "name": "NeggSweeper", "cat": "Neopets Solvers", "desc": "Shows the safe squares in NeggSweeper", "url": "https://fang89.github.io/Neopets-neggsweeper-solver/", "repo": "https://github.com/fang89/Neopets-neggsweeper-solver"}, {"id": "cellblock", "name": "Cellblock", "cat": "Neopets Solvers", "desc": "Best move in Cellblock", "url": "https://fang89.github.io/Neopets-cellblock-solver/", "repo": "https://github.com/fang89/Neopets-cellblock-solver"}]
+const APPS=[{"id": "busreach", "name": "Bus Reach", "cat": "Singapore", "desc": "Next buses and how far they take you", "url": "https://fang89.github.io/Singapore-bus-reach/", "repo": "https://github.com/fang89/Singapore-bus-reach"}, {"id": "mrt", "name": "MRT Facts", "cat": "Singapore", "desc": "The rail network drawn to scale", "url": "https://fang89.github.io/Singapore-MRT-facts/", "repo": "https://github.com/fang89/Singapore-MRT-facts"}, {"id": "food", "name": "Food Guide", "cat": "Singapore", "desc": "Food recommendations", "url": "https://fang89.github.io/Singapore-food-recommendation/", "repo": "https://github.com/fang89/Singapore-food-recommendation"}, {"id": "finance", "name": "SG Finance", "cat": "Singapore", "desc": "Personal finance in Singapore", "url": "https://fang89.github.io/Singapore-personal-finance/", "repo": "https://github.com/fang89/Singapore-personal-finance"}, {"id": "house", "name": "House Analysis", "cat": "Singapore", "desc": "HDB blocks scored out of 10", "url": "https://fang89.github.io/Singapore-house-analysis/", "repo": "https://github.com/fang89/Singapore-house-analysis"}, {"id": "atms", "name": "ATM Coverage", "cat": "Singapore", "desc": "HDB blocks within 500 m of an ATM", "url": "https://fang89.github.io/Singapore-ATMs/", "repo": "https://github.com/fang89/Singapore-ATMs"}, {"id": "sti", "name": "Singapore STI", "cat": "Singapore", "desc": "The Straits Times Index over time", "url": "https://fang89.github.io/Singapore-STI/", "repo": "https://github.com/fang89/Singapore-STI"}, {"id": "changi", "name": "Last Night at Changi", "cat": "Tools & Fun", "desc": "A puzzle mystery", "url": "https://fang89.github.io/Puzzle-last-night-at-changi/", "repo": "https://github.com/fang89/Puzzle-last-night-at-changi"}, {"id": "bitcoin", "name": "Bitcoin Cycle", "cat": "Tools & Fun", "desc": "Where Bitcoin is in its cycle", "url": "https://fang89.github.io/Bitcoin-Cycle/", "repo": "https://github.com/fang89/Bitcoin-Cycle"}, {"id": "ytimprove", "name": "YouTube Improvement", "cat": "Chrome Extensions", "desc": "Full-window player and video summaries", "url": "", "repo": "https://github.com/fang89/Chrome-extension-youtubeimprovement", "info": {"intro": "Watch bigger and decide faster. Two upgrades for YouTube on a computer.", "points": [["Full screen, inside the tab", "Press ` and the video fills the browser tab. Your other windows stay put, and you can still scroll to the comments."], ["A summary before you press play", "A Gemini summary appears beside each video, so you know if it is worth your time. No API key needed."], ["Your choice", "Both can be switched on or off, along with the options inside them."]], "after": "Open any YouTube video. The summary card fills in after about 7 seconds, and the full-window button appears in the player bar.", "pictures": [["https://fang89.github.io/docs/ext/ytimprove-fullwindow.svg", "Normal YouTube, then the video filling the tab, then a small floating player while you scroll", "The full-window player, and the optional mini player"], ["https://fang89.github.io/docs/ext/ytimprove-flow.svg", "Four steps: you open a video, it clicks Ask, it summarises the video, the card appears on the right", "How the summary gets there"], ["https://fang89.github.io/docs/ext/ytimprove-settings.png", "The settings page, with a switch for each feature", "The settings page"]]}}, {"id": "pricecompare", "name": "Price Compare", "cat": "Chrome Extensions", "desc": "Finds the cheapest store for an item", "url": "", "repo": "https://github.com/fang89/Chrome-extension-ecommerceprice", "info": {"intro": "Open a product on Shopee, Lazada, Amazon.sg, Amazon.com or PDD, and see where the same item is cheapest in S$.", "points": [["Nothing to press", "It searches the other four stores by itself, usually in 3 to 10 seconds."], ["Green or orange", "Green means another store is cheaper. Orange means this page is already the cheapest."], ["Private", "It runs in your browser and I collect nothing. Product keywords go to the stores, and to Google Translate for PDD."]], "after": "Log in to Shopee and to PDD's website (mobile.yangkeduo.com) once. Without a login, those two stores are skipped. Then open any product page.", "pictures": [["https://fang89.github.io/docs/ext/pricecompare-screenshot.png", "A product page at S$149 with a green panel: cheaper on Lazada at S$105, save S$44", "Prices from all five stores, cheapest on top"], ["https://fang89.github.io/docs/ext/pricecompare-where.svg", "The answer in three places: a panel on the right, a badge under the price and the toolbar icon", "Where the answer shows up"]]}}, {"id": "shapeshifter", "name": "Shapeshifter", "cat": "Neopets Solvers", "desc": "Solves ShapeShifter boards", "url": "https://fang89.github.io/Neopets-shapeshifter-solver/", "repo": "https://github.com/fang89/Neopets-shapeshifter-solver"}, {"id": "neggsweeper", "name": "NeggSweeper", "cat": "Neopets Solvers", "desc": "Shows the safe squares in NeggSweeper", "url": "https://fang89.github.io/Neopets-neggsweeper-solver/", "repo": "https://github.com/fang89/Neopets-neggsweeper-solver"}, {"id": "cellblock", "name": "Cellblock", "cat": "Neopets Solvers", "desc": "Best move in Cellblock", "url": "https://fang89.github.io/Neopets-cellblock-solver/", "repo": "https://github.com/fang89/Neopets-cellblock-solver"}]
 const $=s=>document.querySelector(s)
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('xpd-'+k))??d}catch{return d}}
@@ -219,6 +226,7 @@ const store=(k,v)=>{try{localStorage.setItem('xpd-'+k,JSON.stringify(v));return 
 const cats=[...new Set(APPS.map(a=>a.cat))]
 const SYS=[
  {id:'computer',name:'My Projects',desc:'Everything on this desktop',run:()=>explorer('')},
+ {id:'welcome',name:'Start Here',desc:'New here? Three projects to try first',run:welcome},
  {id:'about',name:'About Me',desc:'Who made this, and where to find more',run:about},
  {id:'notes',name:'My Notes',desc:'Notes saved in this browser',run:()=>explorer('notes')},
  {id:'bin',name:'Recycle Bin',desc:'Deleted notes',run:()=>explorer('bin')},
@@ -324,8 +332,19 @@ function close(id){const o=wins.get(id);if(!o)return;o.onclose.forEach(f=>f());o
 setInterval(()=>{const f=document.activeElement;const fr=f?.tagName==='IFRAME'?f:null;if(fr!==lastFrame){lastFrame=fr;const w=fr?.closest('.win');if(w){for(const [k,o] of wins)if(o.el===w&&active!==k)focus(k);closeMenus()}}},200)
 
 /* ---------- projects ---------- */
+function extension(a){
+ const i=a.info
+ win(a.id,a,a.name,820,640,o=>{
+  o.body.innerHTML='<div class="tools"><span>Chrome extension</span><span class="sp"></span><a class="btn" href="'+esc(a.repo)+'/archive/refs/heads/main.zip">⬇ Download</a><a class="btn" target="_blank" rel="noopener" href="'+esc(a.repo)+'">GitHub ↗</a></div>'
+  +'<div class="about ext"><header>'+pic(a)+'<div><h2>'+esc(a.name)+'</h2><p>'+esc(i.intro)+'</p></div></header>'
+  +'<ul>'+i.points.map(p=>'<li><b>'+esc(p[0])+'.</b> '+esc(p[1])+'</li>').join('')+'</ul>'
+  +i.pictures.map(p=>'<figure><a target="_blank" rel="noopener" href="'+esc(p[0])+'"><img loading="lazy" src="'+esc(p[0])+'" alt="'+esc(p[1])+'"></a><figcaption>'+esc(p[2])+'</figcaption></figure>').join('')
+  +'<h3>Install it</h3><p>It is not on the Chrome Web Store, so you load it yourself. It works in Chrome, Edge and Brave on a computer.</p><ol><li>Press <b>Download</b> above and unzip the file.</li><li>Type <code>chrome://extensions</code> in the address bar (<code>edge://extensions</code> in Edge) and turn on <b>Developer mode</b>.</li><li>Click <b>Load unpacked</b> and choose the unzipped folder.</li><li>'+esc(i.after)+'</li></ol></div>'
+ })
+}
 function project(a){
- // GitHub pages refuse to load inside a frame, so projects without a live page open in a new tab
+ if(a.info)return extension(a)
+ // GitHub pages refuse to load inside a frame, so projects with neither a live page nor an info window open in a new tab
  // (a link click, because open() above replaces window.open)
  if(!a.url){const l=document.createElement('a');l.href=a.repo;l.target='_blank';l.rel='noopener';l.click();return}
  win(a.id,a,a.name,1040,680,o=>{
@@ -390,6 +409,21 @@ function download(blob,name){const a=document.createElement('a');a.href=URL.crea
 function about(){win('about',folderless('about'),'About Me',500,440,o=>{
  o.body.innerHTML='<div class="about"><header>'+pic(folderless('about'))+'<div><h2>Hi, I build small scripts and web tools</h2><p>Mostly about Singapore, plus browser-based automation.</p></div></header><p>📍 Based in Singapore</p><p>This desktop holds '+APPS.length+' projects I have published on GitHub. Pick a folder to look around:</p><div class="files">'+cats.map(folderItem).map(row).join('')+'</div></div><div class="tools"><span class="sp"></span><a class="btn" target="_blank" rel="noopener" href="https://github.com/fang89">My GitHub profile ↗</a></div>'
 })}
+
+/* ---------- start here ---------- */
+const PICKS=[['busreach','See the next buses at any stop, and how far they can take you.'],['house','Find out how about 13,400 HDB blocks score out of 10.'],['changi','Solve a puzzle story set on a hospital\'s last night in 1997.']]
+function welcome(){
+ if(wins.has('welcome'))return win('welcome')
+ const o=win('welcome',folderless('welcome'),'Start Here',540,420,o=>{
+  o.body.innerHTML='<div class="about one"><header>'+pic(folderless('welcome'))+'<div><h2>Welcome to my desktop</h2><p>Each icon is something I built. Not sure where to begin? Try one of these:</p></div></header>'
+  +PICKS.map(([id,d])=>row({...byId(id),desc:d})).join('')
+  +'<p>To open anything else, <b>double-click</b> its icon, or tap it on a phone.</p></div><div class="tools"><label><input type="checkbox"> Do not show this again</label><span class="sp"></span><button class="btn">Close</button></div>'
+  const c=o.body.querySelector('input');c.checked=load('nowelcome',false);c.onchange=()=>store('nowelcome',c.checked)
+  o.body.querySelector('.tools .btn').onclick=()=>{sfx('close');close('welcome')}
+ })
+ // sit below the icons where there is room
+ o.rect.y=Math.max(o.rect.y,Math.min(innerHeight-34-o.rect.h-8,240));layout(o)
+}
 
 /* ---------- paint ---------- */
 function paint(){win('paint',folderless('paint'),'Paint',720,540,o=>{
@@ -470,16 +504,16 @@ document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){sfx('click');const id=g.dataset.go;explorer(id.startsWith('cat:')?id.slice(4):id==='computer'?'':id);return}
  const b=e.target.closest('[data-open]');deselect()
  if(!b)return
- if(b.closest('#menu')||touch||e.detail===0)open(b.dataset.open);else b.classList.add('sel')
+ if(b.closest('#menu,.one')||touch||e.detail===0)open(b.dataset.open);else b.classList.add('sel')
 })
-document.addEventListener('dblclick',e=>{const b=e.target.closest('[data-open]');if(b&&!touch&&!b.closest('#menu'))open(b.dataset.open)})
+document.addEventListener('dblclick',e=>{const b=e.target.closest('[data-open]');if(b&&!touch&&!b.closest('#menu,.one'))open(b.dataset.open)})
 function closeMenus(){menu(false);$('#ctx').hidden=true}
 function menu(on){$('#menu').hidden=!on;$('#start').classList.toggle('on',on);$('#start').setAttribute('aria-expanded',on);if(on){$('#q').value='';fillMenu();if(!touch)$('#q').focus()}}
 const mb=a=>'<button data-open="'+esc(a.id)+'">'+pic(a,'sm')+esc(a.name)+'</button>'
 function fillMenu(){
  const s=$('#q').value.trim().toLowerCase()
  $('#menu .l').innerHTML=s?([...APPS,...SYS].filter(a=>(a.name+' '+a.desc+' '+(a.cat||'')).toLowerCase().includes(s)).map(mb).join('')||'<p style="padding:8px">Nothing matches that.</p>'):['busreach','mrt','food','changi','shapeshifter'].map(byId).filter(Boolean).map(mb).join('')+'<hr>'+['notepad','paint','mines','snake'].map(byId).map(mb).join('')
- $('#menu .r').innerHTML=[byId('computer'),byId('about'),...cats.map(folderItem),byId('notes'),byId('bin')].map(mb).join('')
+ $('#menu .r').innerHTML=[byId('welcome'),byId('computer'),byId('about'),...cats.map(folderItem),byId('notes'),byId('bin')].map(mb).join('')
 }
 $('#q').oninput=fillMenu
 $('#q').onkeydown=e=>{if(e.key==='Enter'){const b=$('#menu .l [data-open]');if(b)open(b.dataset.open)}}
@@ -505,7 +539,7 @@ clock();setInterval(clock,5000);wallpaper()
 let up=false,bootTimer;try{up=sessionStorage.getItem('xpd-up');sessionStorage.setItem('xpd-up','1')}catch{}
 function boot(){
  const b=$('#boot');b.className='';b.hidden=false;clearTimeout(bootTimer)
- const done=()=>{clearTimeout(bootTimer);b.onclick=null;sfx('start');b.className='out';bootTimer=setTimeout(()=>b.hidden=true,320)}
+ const done=()=>{clearTimeout(bootTimer);b.onclick=null;sfx('start');b.className='out';bootTimer=setTimeout(()=>{b.hidden=true;if(!load('nowelcome',false))welcome()},320)}
  b.onclick=done;bootTimer=setTimeout(done,1900)
 }
 if(up)$('#boot').hidden=true;else boot()
