@@ -53,6 +53,9 @@ button{cursor:default}
 .msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;background:#fff;gap:8px;font-size:13px}
 #snap{position:fixed;top:0;height:calc(100% - 34px);z-index:890000;background:#5b9bff55;border:2px solid #fff;border-radius:6px;pointer-events:none}
 .win.half{min-width:0}.win.half .grip{display:none}
+.stage{flex:1;min-height:0;position:relative;display:flex}
+.stage .msg{justify-items:center;gap:12px;z-index:1}
+.stage .load{background:#fff;border:1px solid #8a8a8a;border-radius:4px}.stage .load i{background:repeating-linear-gradient(90deg,#4fc23a 0 9px,#fff 9px 11px)}
 /* explorer */
 .exp{flex:1;display:flex;min-height:0;background:#fff}
 .side{width:178px;flex:none;padding:10px;background:linear-gradient(#7ba2e7,#6375d6);overflow:auto}
@@ -349,9 +352,30 @@ function project(a){
  if(!a.url){const l=document.createElement('a');l.href=a.repo;l.target='_blank';l.rel='noopener';l.click();return}
  win(a.id,a,a.name,1040,680,o=>{
   o.body.innerHTML='<div class="tools"><span>'+esc(a.desc)+'</span><span class="sp"></span><a class="btn" target="_blank" rel="noopener" href="'+esc(a.url)+'">Live page ↗</a><a class="btn" target="_blank" rel="noopener" href="'+esc(a.repo)+'">GitHub ↗</a></div>'
-  if(!navigator.onLine){o.body.insertAdjacentHTML('beforeend','<div class="msg">'+esc(a.name)+' needs internet. Connect, then close and reopen this window.</div>');return}
-  const f=document.createElement('iframe');f.title=a.name;f.allow='clipboard-write; clipboard-read; geolocation; fullscreen';f.src=a.url
-  o.body.append(f)
+  const stage=document.createElement('div');stage.className='stage';o.body.append(stage)
+  let stop=()=>{};o.onclose.push(()=>stop())
+  function start(){
+   stop();stage.innerHTML='<div class="msg" role="status">'+pic(a)+'<b>Opening '+esc(a.name)+'...</b><span class="load"><i></i></span></div>'
+   const f=document.createElement('iframe');f.title=a.name;f.allow='clipboard-write; clipboard-read; geolocation; fullscreen';f.src=a.url
+   const t0=Date.now(),quit=new AbortController();let found=false,loaded=false
+   f.onload=()=>loaded=true
+   // a frame also "loads" its error page, so ask for the page separately to learn whether it is really there
+   const slow=setTimeout(()=>fail(),20000)
+   fetch(a.url,{method:'HEAD',signal:quit.signal}).then(r=>{if(r.ok){found=true;clearTimeout(slow)}else fail()},()=>{if(!quit.signal.aborted)fail()})
+   // show the page once it can be read; do not wait more than 10 s for its last pictures
+   const tick=setInterval(()=>{
+    let ready=loaded;try{const d=f.contentDocument;if(d&&d.URL!=='about:blank'&&d.readyState!=='loading')ready=true}catch{}
+    if(found&&(ready||Date.now()-t0>10000)){clearInterval(tick);stage.querySelector('.msg')?.remove()}
+   },100)
+   stop=()=>{quit.abort();clearInterval(tick);clearTimeout(slow)}
+   function fail(){
+    stop();f.remove()
+    stage.innerHTML='<div class="msg" role="alert">'+pic(a)+'<b>'+esc(a.name)+' could not be opened</b><span>'+(navigator.onLine?'The page did not answer.':'You seem to be offline. Connect to the internet first.')+'</span><span><button class="btn">Try again</button></span></div>'
+    stage.querySelector('button').onclick=()=>{sfx('click');start()}
+   }
+   stage.append(f)
+  }
+  start()
  })
 }
 
